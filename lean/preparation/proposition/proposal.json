@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "h(2) = 3",
+      "id": "threshold",
+      "lean_fragment": "listBound778 2 3 ∧ ¬ listBound778 2 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "this conjecture",
+      "id": "list",
+      "lean_fragment": "∃ L : Finset (Finset (Pt778 k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "smallest integer",
+      "id": "minimum",
+      "lean_fragment": "¬ listBound778 2 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-e8dc77722de9e3aa104dbf58d9acc290e7dc03f1",
+  "reading": {
+    "en": {
+      "contribution": "The lower bound accounts for arbitrary lists, even ones with more than three entries.",
+      "credit": "Kalai’s Garden entry states the threshold using Euler’s formula in dimension three.",
+      "motivation": "Three types suffice in three dimensions. Can any finite list work in the plane?",
+      "statement": "A finite list of polygon types meets the two-faces of every convex polytope of dimension at least three. No finite list works from dimension two onward.",
+      "title": "The least dimension forcing a finite polygon list is three"
+    },
+    "zh": {
+      "contribution": "下界覆盖任意列表，即使列表远超过三项也成立。",
+      "credit": "Kalai 的题目页利用三维欧拉公式给出该阈值。",
+      "motivation": "三维中有三种组合型就够了。平面上能否选出有效的有限列表？",
+      "statement": "存在有限个多边形组合型，使每个维数至少为三的凸多胞体都含有其中一种二维面。若从二维起则不存在这样的有限列表。",
+      "title": "迫使有限多边形列表出现的最小维数是三"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-065606-6C27-FinitePolygonListThresholdIsThree",
+  "review_scope": {
+    "boundary_cases": "Each polygon has just itself as a two-face.",
+    "correspondence": {
+      "conclusion": "The success threshold is three.",
+      "correspondence": "Take a three-face to use the small polygon lemma. For the lower bound choose a polygon larger than every entry in the proposed list.",
+      "definitions": "Every face of a finite real convex hull is exposed. Its trace consists of all generators on a supporting hyperplane and spans the face by convex combinations. Traces preserve and reflect inclusion, even with redundant generators. The span of differences gives affine dimension. The zero functional includes the whole polytope. Order isomorphisms preserve vertex counts.",
+      "hypotheses": "The type list is independent of the polytope.",
+      "reviewer": "site-review-4ZVGUXJ1GReY2CKch08b9DNeGXWU15mlIyjCl6fkG6A",
+      "scope": "This is the weak version.",
+      "source_statement": "A finite list of polygon types meets the two-faces of every convex polytope of dimension at least three. No finite list works from dimension two onward."
+    },
+    "dependencies": "A face of a face is a face.",
+    "domains": "Convex polygons and higher-dimensional convex polytopes.",
+    "nonvacuity": "Regular polygons exist with every number of vertices from three on.",
+    "preparer": "site-publication-e8dc77722de9e3aa104dbf58d9acc290e7dc03f1",
+    "reviewer": "site-review-4ZVGUXJ1GReY2CKch08b9DNeGXWU15mlIyjCl6fkG6A",
+    "source_sha256": "1fbb26bde43dcdca840172729df5b610860be2a45a1ae9a36bc5a37ef3e4131f",
+    "target_digest": "d8487a7e6cf2ed419d0591d3a8ed5ee004fe51d71691e214daee11b61639cafb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gil Kalai"
+    ],
+    "locator": "Open Problem Garden, node 778, final paragraph, planar list threshold",
+    "path": "README.md",
+    "prior_credit": "Kalai’s Garden entry states the threshold using Euler’s formula in dimension three.",
+    "revision": "e8dc77722de9e3aa104dbf58d9acc290e7dc03f1",
+    "sha256": "1fbb26bde43dcdca840172729df5b610860be2a45a1ae9a36bc5a37ef3e4131f"
+  },
+  "source_digest": "1fbb26bde43dcdca840172729df5b610860be2a45a1ae9a36bc5a37ef3e4131f",
+  "sources": {
+    "README.md": {
+      "sha256": "1fbb26bde43dcdca840172729df5b610860be2a45a1ae9a36bc5a37ef3e4131f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Order.Hom.Basic\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.Data.Finset.Powerset\nimport Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs\nimport Mathlib.LinearAlgebra.Dimension.Finrank\n\nabbrev Pt778 (d : ℕ) := Fin d → ℝ\n\nnoncomputable def dim778 {d : ℕ} (S : Finset (Pt778 d)) : ℕ :=\n  Module.finrank ℝ (vectorSpan ℝ (S : Set (Pt778 d)))\n\ndef supporting778 {d : ℕ} (S T : Finset (Pt778 d)) : Prop :=\n  T.Nonempty ∧ ∃ L : Pt778 d →ₗ[ℝ] ℝ, ∃ a : ℝ,\n    (∀ x ∈ S, L x ≤ a) ∧ ∀ x ∈ S, (x ∈ T ↔ L x = a)\n\nnoncomputable def faces778 {d : ℕ} (S : Finset (Pt778 d)) (k : ℕ) :\n    Finset (Finset (Pt778 d)) := by\n  classical\n  exact S.powerset.filter fun T => supporting778 S T ∧ dim778 T = k\n\nabbrev Lattice778 {d : ℕ} (S : Finset (Pt778 d)) :=\n  {T : Finset (Pt778 d) // T ⊆ S ∧ (T = ∅ ∨ supporting778 S T)}\n\ndef same778 {d e : ℕ} (S : Finset (Pt778 d)) (T : Finset (Pt778 e)) : Prop :=\n  Nonempty (Lattice778 S ≃o Lattice778 T)\n\ndef listBound778 (k D : ℕ) : Prop :=\n  ∃ L : Finset (Finset (Pt778 k)), (∀ U ∈ L, U.Nonempty ∧ dim778 U = k) ∧\n    ∀ d : ℕ, D ≤ d → ∀ S : Finset (Pt778 d), S.Nonempty → dim778 S = d →\n      ∃ T ∈ faces778 S k, ∃ U ∈ L, same778 T U\n\ndef wishpool_target_prop : Prop :=\n  listBound778 2 3 ∧ ¬ listBound778 2 2",
+    "state": "preparing",
+    "target_digest": "d8487a7e6cf2ed419d0591d3a8ed5ee004fe51d71691e214daee11b61639cafb"
+  },
+  "target_id": "proposition"
+}
