@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-065606-6C27-FinitePolygonListThresholdIsThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "d8487a7e6cf2ed419d0591d3a8ed5ee004fe51d71691e214daee11b61639cafb",
+      "source": {
+        "revision": "e8dc77722de9e3aa104dbf58d9acc290e7dc03f1",
+        "path": "README.md",
+        "sha256": "1fbb26bde43dcdca840172729df5b610860be2a45a1ae9a36bc5a37ef3e4131f",
+        "authors": [
+          "Gil Kalai"
+        ],
+        "locator": "Open Problem Garden, node 778, final paragraph, planar list threshold",
+        "prior_credit": "Kalai’s Garden entry states the threshold using Euler’s formula in dimension three."
+      },
+      "reading": {
+        "en": {
+          "statement": "A finite list of polygon types meets the two-faces of every convex polytope of dimension at least three. No finite list works from dimension two onward.",
+          "title": "The least dimension forcing a finite polygon list is three",
+          "value": "The lower bound accounts for arbitrary lists, even ones with more than three entries."
+        },
+        "zh": {
+          "statement": "存在有限个多边形组合型，使每个维数至少为三的凸多胞体都含有其中一种二维面。若从二维起则不存在这样的有限列表。",
+          "title": "迫使有限多边形列表出现的最小维数是三",
+          "value": "下界覆盖任意列表，即使列表远超过三项也成立。"
+        }
+      }
+    }
+  }
 }
