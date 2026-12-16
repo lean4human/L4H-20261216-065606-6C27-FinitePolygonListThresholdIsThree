@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "d8487a7e6cf2ed419d0591d3a8ed5ee004fe51d71691e214daee11b61639cafb",
-      "source": {
-        "revision": "e8dc77722de9e3aa104dbf58d9acc290e7dc03f1",
-        "path": "README.md",
-        "sha256": "1fbb26bde43dcdca840172729df5b610860be2a45a1ae9a36bc5a37ef3e4131f",
-        "authors": [
-          "Gil Kalai"
-        ],
-        "locator": "Open Problem Garden, node 778, final paragraph, planar list threshold",
-        "prior_credit": "Kalai’s Garden entry states the threshold using Euler’s formula in dimension three."
-      },
       "reading": {
         "en": {
           "statement": "A finite list of polygon types meets the two-faces of every convex polytope of dimension at least three. No finite list works from dimension two onward.",
@@ -35,7 +23,43 @@
           "title": "迫使有限多边形列表出现的最小维数是三",
           "value": "下界覆盖任意列表，即使列表远超过三项也成立。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Each polygon has just itself as a two-face.",
+        "correspondence": {
+          "conclusion": "The success threshold is three.",
+          "correspondence": "Take a three-face to use the small polygon lemma. For the lower bound choose a polygon larger than every entry in the proposed list.",
+          "definitions": "Every face of a finite real convex hull is exposed. Its trace consists of all generators on a supporting hyperplane and spans the face by convex combinations. Traces preserve and reflect inclusion, even with redundant generators. The span of differences gives affine dimension. The zero functional includes the whole polytope. Order isomorphisms preserve vertex counts.",
+          "hypotheses": "The type list is independent of the polytope.",
+          "reviewer": "site-review-4ZVGUXJ1GReY2CKch08b9DNeGXWU15mlIyjCl6fkG6A",
+          "scope": "This is the weak version.",
+          "source_statement": "A finite list of polygon types meets the two-faces of every convex polytope of dimension at least three. No finite list works from dimension two onward."
+        },
+        "dependencies": "A face of a face is a face.",
+        "domains": "Convex polygons and higher-dimensional convex polytopes.",
+        "evidence": {
+          "audit_sha256": "f93311f11e27248f619abe56a2f39d9e400ce791529f865187799badfc42c619",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4f9990af61db6ab513507e5e51e6ccb67cc32862e3f677f12e282f9d5653df08"
+        },
+        "nonvacuity": "Regular polygons exist with every number of vertices from three on.",
+        "preparer": "site-publication-e8dc77722de9e3aa104dbf58d9acc290e7dc03f1",
+        "reviewer": "site-review-4ZVGUXJ1GReY2CKch08b9DNeGXWU15mlIyjCl6fkG6A",
+        "source_sha256": "1fbb26bde43dcdca840172729df5b610860be2a45a1ae9a36bc5a37ef3e4131f",
+        "target_digest": "d8487a7e6cf2ed419d0591d3a8ed5ee004fe51d71691e214daee11b61639cafb"
+      },
+      "source": {
+        "authors": [
+          "Gil Kalai"
+        ],
+        "locator": "Open Problem Garden, node 778, final paragraph, planar list threshold",
+        "path": "README.md",
+        "prior_credit": "Kalai’s Garden entry states the threshold using Euler’s formula in dimension three.",
+        "revision": "e8dc77722de9e3aa104dbf58d9acc290e7dc03f1",
+        "sha256": "1fbb26bde43dcdca840172729df5b610860be2a45a1ae9a36bc5a37ef3e4131f"
+      },
+      "state": "ready",
+      "target_digest": "d8487a7e6cf2ed419d0591d3a8ed5ee004fe51d71691e214daee11b61639cafb"
     }
   }
 }
