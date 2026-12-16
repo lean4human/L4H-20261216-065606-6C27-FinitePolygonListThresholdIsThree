@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The full polygon must be included as its only face of dimension two. The supporting-functional model includes the whole hull by taking a zero functional.",
+      "clause": "threshold",
+      "conclusion": "The bound may vary with the chosen face dimension and is chosen before the universal ambient dimension and polytope. Euler's consequence supplies the triangle, quadrilateral and pentagon as a finite list at threshold three. In dimension two the whole polytope can be a polygon with arbitrarily many vertices, ruling out any finite list at threshold two.",
+      "definitions": "Supporting hyperplanes identify the exposed generating subsets of the finite convex hull. The bound may vary with the chosen face dimension and is chosen before the universal ambient dimension and polytope.",
+      "dependencies": "Faces of faces remain faces, and supporting subsets represent the nonempty polytope face poset. Euler's consequence supplies the triangle, quadrilateral and pentagon as a finite list at threshold three. In dimension two the whole polytope can be a polygon with arbitrarily many vertices, ruling out any finite list at threshold two.",
+      "hypotheses": "The finite nonempty hull has the announced ambient dimension. Any additional simplicity or exclusion premise is part of the target's scope. The bound may vary with the chosen face dimension and is chosen before the universal ambient dimension and polytope.",
+      "nonvacuity": "Finite convex hulls of simplices and regular cubes provide actual members of the admitted class. The full polygon must be included as its only face of dimension two. The supporting-functional model includes the whole hull by taking a zero functional.",
+      "quantifiers": "The dimensional and threshold variables range over naturals, with the original order of quantification preserved. The bound may vary with the chosen face dimension and is chosen before the universal ambient dimension and polytope.",
+      "scope_and_credit": "The clause is located in the fixed Garden edition. The inventory distinguishes Kalai's initial claims and the later cited results according to their domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full polygon must be included as its only face of dimension two. The supporting-functional model includes the whole hull by taking a zero functional.",
+      "clause": "list",
+      "conclusion": "The list is finite and may contain any full-dimensional realized representative of the requested face dimension. Euler's consequence supplies the triangle, quadrilateral and pentagon as a finite list at threshold three. In dimension two the whole polytope can be a polygon with arbitrarily many vertices, ruling out any finite list at threshold two.",
+      "definitions": "Supporting hyperplanes identify the exposed generating subsets of the finite convex hull. The list is finite and may contain any full-dimensional realized representative of the requested face dimension.",
+      "dependencies": "Faces of faces remain faces, and supporting subsets represent the nonempty polytope face poset. Euler's consequence supplies the triangle, quadrilateral and pentagon as a finite list at threshold three. In dimension two the whole polytope can be a polygon with arbitrarily many vertices, ruling out any finite list at threshold two.",
+      "hypotheses": "The finite nonempty hull has the announced ambient dimension. Any additional simplicity or exclusion premise is part of the target's scope. The list is finite and may contain any full-dimensional realized representative of the requested face dimension.",
+      "nonvacuity": "Finite convex hulls of simplices and regular cubes provide actual members of the admitted class. The full polygon must be included as its only face of dimension two. The supporting-functional model includes the whole hull by taking a zero functional.",
+      "quantifiers": "The dimensional and threshold variables range over naturals, with the original order of quantification preserved. The list is finite and may contain any full-dimensional realized representative of the requested face dimension.",
+      "scope_and_credit": "The clause is located in the fixed Garden edition. The inventory distinguishes Kalai's initial claims and the later cited results according to their domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full polygon must be included as its only face of dimension two. The supporting-functional model includes the whole hull by taking a zero functional.",
+      "clause": "minimum",
+      "conclusion": "Both the upper threshold result and its failure one dimension below are present in the frozen statement. Euler's consequence supplies the triangle, quadrilateral and pentagon as a finite list at threshold three. In dimension two the whole polytope can be a polygon with arbitrarily many vertices, ruling out any finite list at threshold two.",
+      "definitions": "Supporting hyperplanes identify the exposed generating subsets of the finite convex hull. Both the upper threshold result and its failure one dimension below are present in the frozen statement.",
+      "dependencies": "Faces of faces remain faces, and supporting subsets represent the nonempty polytope face poset. Euler's consequence supplies the triangle, quadrilateral and pentagon as a finite list at threshold three. In dimension two the whole polytope can be a polygon with arbitrarily many vertices, ruling out any finite list at threshold two.",
+      "hypotheses": "The finite nonempty hull has the announced ambient dimension. Any additional simplicity or exclusion premise is part of the target's scope. Both the upper threshold result and its failure one dimension below are present in the frozen statement.",
+      "nonvacuity": "Finite convex hulls of simplices and regular cubes provide actual members of the admitted class. The full polygon must be included as its only face of dimension two. The supporting-functional model includes the whole hull by taking a zero functional.",
+      "quantifiers": "The dimensional and threshold variables range over naturals, with the original order of quantification preserved. Both the upper threshold result and its failure one dimension below are present in the frozen statement.",
+      "scope_and_credit": "The clause is located in the fixed Garden edition. The inventory distinguishes Kalai's initial claims and the later cited results according to their domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4f9990af61db6ab513507e5e51e6ccb67cc32862e3f677f12e282f9d5653df08",
+  "repository": "lean4human/L4H-20261216-065606-6C27-FinitePolygonListThresholdIsThree",
+  "reviewer_operation": "site-review-4ZVGUXJ1GReY2CKch08b9DNeGXWU15mlIyjCl6fkG6A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Euler's consequence supplies the triangle, quadrilateral and pentagon as a finite list at threshold three. In dimension two the whole polytope can be a polygon with arbitrarily many vertices, ruling out any finite list at threshold two. The Lean target covers the assigned passage with its dimensional and combinatorial scope accounted for.",
+  "source_digest": "1fbb26bde43dcdca840172729df5b610860be2a45a1ae9a36bc5a37ef3e4131f",
+  "target_id": "proposition"
+}
